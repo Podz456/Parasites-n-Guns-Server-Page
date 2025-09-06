@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parasites 'n Guns - Modded Minecraft Server</title>
+    <!-- Use Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        .text-neon-green {
+            color: #39FF14;
+        }
+        .bg-glass {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-glass shadow-lg rounded-b-xl py-4 transition-all duration-300">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-neon-green tracking-wide">
+                <span class="text-white">Parasites</span> <span class="text-neon-green">'n</span> Guns
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-white hover:text-neon-green transition-colors duration-200">Home</a>
+                <a href="#features" class="text-white hover:text-neon-green transition-colors duration-200">Features</a>
+                <a href="#store" class="text-white hover:text-neon-green transition-colors duration-200">Store</a>
+                <a href="https://discord.gg/7Vj9JZvbAS" target="_blank" class="text-white hover:text-neon-green transition-colors duration-200">Discord</a>
+            </div>
+            <button id="join-now-btn" class="hidden md:block bg-neon-green text-white px-6 py-2 rounded-full font-bold shadow-lg transform transition-transform duration-200 hover:scale-105">
+                Join Now!
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-24">
+
+        <!-- Hero Section -->
+        <section id="home" class="py-20 lg:py-32 text-center relative overflow-hidden">
+            <div id="hero-bg" class="absolute inset-0 bg-center opacity-40" style="background-image: url('https://raw.githubusercontent.com/Podz456/Parasites-n-Guns-Server-Page/refs/heads/main/background2.png');"></div>
+            <div class="relative container mx-auto px-4">
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold mb-4 text-white drop-shadow-md">
+                    Parasites Like You've Never Seen Them Before
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                    Face relentless enemies with an arsenal of powerful firearms in a modded Minecraft world unlike any other.
+                </p>
+                <button id="hero-join-btn" class="inline-block bg-neon-green text-white text-xl font-bold px-10 py-4 rounded-full shadow-xl transform transition-transform duration-300 hover:scale-110 hover:shadow-2xl">
+                    Join the Fight
+                </button>
+            </div>
+        </section>
+
+        <!-- Join Section - Hidden until triggered -->
+        <section id="join-modal" class="fixed inset-0 z-[100] bg-black bg-opacity-75 flex justify-center items-center hidden">
+            <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-neon-green max-w-md w-full text-center relative">
+                <h2 class="text-3xl font-bold mb-4 text-neon-green">Join Our Server</h2>
+                <p class="mb-6 text-gray-300">Copy the IP address below to join the adventure!</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-6 flex items-center justify-between">
+                    <span id="server-ip" class="font-mono text-xl text-white select-all">parasitesnguns.falixsrv.me</span>
+                    <button onclick="copyIP()" class="ml-4 bg-neon-green text-black px-4 py-2 rounded-full font-bold transition-transform transform hover:scale-105">
+                        Copy
+                    </button>
+                </div>
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-200 text-3xl">&times;</button>
+                <p id="copy-message" class="text-sm text-green-400 mt-2 hidden">Copied to clipboard!</p>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-gray-900 rounded-t-3xl">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12 text-white">Server Features</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Feature Card 1 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-6xl text-neon-green">🔫</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-2 text-white">Guns & Weapons</h3>
+                        <p class="text-gray-400 text-center">
+                            Wield an extensive arsenal of realistic and sci-fi firearms to take on the most formidable foes.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-6xl text-red-500">👾</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-2 text-white">Parasitic Threat</h3>
+                        <p class="text-gray-400 text-center">
+                            Face off against the grotesque and ever-evolving parasites from the Fungal Infection Spore mod.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-6xl text-blue-400">🔨</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-2 text-white">Tech</h3>
+                        <p class="text-gray-400 text-center">
+                            Explore a diverse range of tech mods to enhance your survival and building experience.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 4 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-6xl text-yellow-300">🗺️</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-2 text-white">Custom World Gen</h3>
+                        <p class="text-gray-400 text-center">
+                            Discover unique biomes, structures, and dungeons in a custom-generated world.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 5 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-6xl text-orange-400">🛡️</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-2 text-white">PvP</h3>
+                        <p class="text-gray-400 text-center">
+                            Engage in strategic PvP battles and fight other players' bases in a semi-anarchy environment.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 6 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-6xl text-purple-400">🤝</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-2 text-white">Community Driven</h3>
+                        <p class="text-gray-400 text-center">
+                            Join a friendly community of survivors and builders. Your feedback helps shape the server's future.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Section -->
+        <section id="store" class="py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12 text-white">Store</h2>
+                <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Support the server and get exclusive in-game perks. All proceeds go directly to server maintenance and development.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Store Item 1 -->
+                    <div class="bg-gray-800 p-6 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <h3 class="text-2xl font-bold text-neon-green mb-2">VIP Rank</h3>
+                        <p class="text-gray-400 mb-4">Get exclusive commands, cosmetics, and a special chat badge.</p>
+                        <div class="text-4xl font-bold text-white mb-4">$10.00</div>
+                        <button class="w-full bg-neon-green text-white font-bold py-3 rounded-full shadow-lg transform transition-transform duration-200 hover:scale-105">
+                            Not Working
+                        </button>
+                    </div>
+
+                    <!-- Store Item 2 -->
+                    <div class="bg-gray-800 p-6 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <h3 class="text-2xl font-bold text-neon-green mb-2">Elite Rank</h3>
+                        <p class="text-gray-400 mb-4">Access to more powerful kits, more homes, and a unique tag.</p>
+                        <div class="text-4xl font-bold text-white mb-4">$25.00</div>
+                        <button class="w-full bg-neon-green text-white font-bold py-3 rounded-full shadow-lg transform transition-transform duration-200 hover:scale-105">
+                            Not Working
+                        </button>
+                    </div>
+
+                    <!-- Store Item 3 -->
+                    <div class="bg-gray-800 p-6 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:bg-glass">
+                        <h3 class="text-2xl font-bold text-neon-green mb-2">Cosmetic Kit</h3>
+                        <p class="text-gray-400 mb-4">A bundle of cosmetic armor, hats, and particle effects.</p>
+                        <div class="text-4xl font-bold text-white mb-4">$5.00</div>
+                        <button class="w-full bg-neon-green text-white font-bold py-3 rounded-full shadow-lg transform transition-transform duration-200 hover:scale-105">
+                            Not Working
+                        </button>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-8">
+                    
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 rounded-t-xl py-8">
+        <div class="container mx-auto px-4 text-center text-gray-400">
+            <p>&copy; 2025 Parasites 'n Guns. All rights reserved.</p>
+            <div class="mt-4">
+                <a href="https://discord.gg/7Vj9JZvbAS" target="_blank" class="text-white hover:text-neon-green mx-2 transition-colors duration-200">Discord</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Use this variable to easily change the background image size.
+        // A value of 100 is the default size, larger values will zoom in.
+        const bgSize = 150; // Change this number to adjust the size
+
+        const heroBg = document.getElementById('hero-bg');
+        heroBg.style.backgroundSize = `${bgSize}%`;
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Get the modal and the buttons
+        const joinModal = document.getElementById('join-modal');
+        const joinNowBtn = document.getElementById('join-now-btn');
+        const heroJoinBtn = document.getElementById('hero-join-btn');
+        const copyMessage = document.getElementById('copy-message');
+
+        // Function to open the modal
+        function openModal() {
+            joinModal.classList.remove('hidden');
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            joinModal.classList.add('hidden');
+        }
+        
+        // Add event listeners for the buttons
+        joinNowBtn.addEventListener('click', openModal);
+        heroJoinBtn.addEventListener('click', openModal);
+
+        // Function to copy IP to clipboard
+        function copyIP() {
+            const ipElement = document.getElementById('server-ip');
+            const textToCopy = ipElement.textContent;
+            
+            // Create a temporary textarea element
+            const tempInput = document.createElement("textarea");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999); /* For mobile devices */
+
+            try {
+                document.execCommand('copy');
+                copyMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    copyMessage.classList.add('hidden');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+    </script>
+
+</body>
+</html>
